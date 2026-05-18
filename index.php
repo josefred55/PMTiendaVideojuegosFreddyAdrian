@@ -26,9 +26,6 @@ $usuarios = $pdo->query("
             <i class="bi bi-controller me-2"></i>GameVault
         </a>
         <div class="d-flex gap-2 ms-auto">
-            <a href="index.php" class="btn btn-nav-outline">
-                <i class="bi bi-house me-1"></i>Inicio
-            </a>
             <a href="./pag/usuario/nuevoUsuario.php" class="btn btn-neon">
                 <i class="bi bi-person-plus me-1"></i>Añadir Usuario
             </a>
@@ -43,6 +40,9 @@ $usuarios = $pdo->query("
             </a>
             <a href="./pag/ventas/ventas.php" class="btn btn-neon">
                 <i class="bi bi-person-plus me-1"></i>Ver Ventas
+            </a>
+            <a href="./pag/consultas.php" class="btn btn-neon">
+                <i class="bi bi-person-plus me-1"></i>Consultas Personalizadas
             </a>
         </div>
     </div>

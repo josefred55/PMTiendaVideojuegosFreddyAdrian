@@ -49,7 +49,6 @@ $videojuegos = $pdo->query("
 </div>
 
 <div class="container-fluid px-4 main-content">
-
     <div class="card-dark">
         <table id="tablaVideojuegos" class="table table-dark-custom" style="width:100%">
             <thead>
@@ -68,10 +67,10 @@ $videojuegos = $pdo->query("
                 <?php foreach ($videojuegos as $v): ?>
                 <tr>
                     <td class="text-muted"><?= $v['id_videojuego'] ?></td>
-                    <td><span class="game-title"><?= htmlspecialchars($v['titulo']) ?></span></td>
+                    <td class="game-title"><?= htmlspecialchars($v['titulo']) ?></></td>
                     <td><span class="genre-badge"><?= htmlspecialchars($v['genero']) ?></span></td>
                     <td><span class="platform-badge"><?= htmlspecialchars($v['plataforma']) ?></span></td>
-                    <td><span class="price-tag"><?= number_format($v['precio_venta'], 2) ?> €</span></td>
+                    <td class="price-tag"><?= number_format($v['precio_venta'], 2) ?> €</></td>
                     <td><span class="price-tag rent"><?= number_format($v['precio_alquiler'], 2) ?> €</span></td>
                     <td class="text-center">
                         <?php if ($v['stock']): ?>
