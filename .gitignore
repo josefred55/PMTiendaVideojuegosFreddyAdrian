@@ -1,0 +1,17 @@
+# Credenciales
+config/db.php
+
+# Dependencias
+/vendor/
+
+# Logs
+*.log
+error_log
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
