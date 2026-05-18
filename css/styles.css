@@ -1,0 +1,622 @@
+/* =====================================================
+   GAMEVAULT · PLATAFORMA DE GESTIÓN
+   styles.css — Dark Gaming Aesthetic
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-deep:    #0d0d1a;
+    --bg-dark:    #12121f;
+    --bg-card:    #1a1a2e;
+    --bg-surface: #222240;
+    --border:     rgba(255,255,255,.07);
+    --border-bright: rgba(0,245,160,.25);
+
+    --neon:       #00f5a0;
+    --neon-dim:   rgba(0,245,160,.15);
+    --neon-glow:  0 0 20px rgba(0,245,160,.4);
+
+    --accent:     #7c5cfc;
+    --accent-dim: rgba(124,92,252,.15);
+    --accent-glow:0 0 20px rgba(124,92,252,.4);
+
+    --danger:     #ff4757;
+    --danger-dim: rgba(255,71,87,.15);
+    --danger-glow:0 0 20px rgba(255,71,87,.4);
+
+    --text:       #e0e0f0;
+    --text-muted: #6b6b8a;
+    --text-dim:   #9999bb;
+
+    --radius:     10px;
+    --radius-sm:  6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-deep);
+    background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(124,92,252,.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(0,245,160,.05) 0%, transparent 60%);
+    font-family: 'Exo 2', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── NAVBAR ───────────────────────────────────────── */
+.navbar-custom {
+    background: rgba(13,13,26,.95) !important;
+    border-bottom: 1px solid var(--border-bright);
+    backdrop-filter: blur(12px);
+    padding: .7rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+
+.brand-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon) !important;
+    text-shadow: var(--neon-glow);
+    text-decoration: none;
+}
+
+.brand-logo i { opacity: .85; }
+
+/* ── BUTTONS ──────────────────────────────────────── */
+.btn-neon {
+    background: var(--neon);
+    color: var(--bg-deep);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .5px;
+    padding: .5rem 1.25rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-neon:hover {
+    background: #00ffaa;
+    color: var(--bg-deep);
+    box-shadow: var(--neon-glow);
+    transform: translateY(-1px);
+}
+
+.btn-nav-outline {
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: .88rem;
+    letter-spacing: .5px;
+    padding: .5rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-nav-outline:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: var(--neon-dim);
+}
+
+.btn-danger-neon {
+    background: var(--danger-dim);
+    color: var(--danger);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .5px;
+    padding: .5rem 1.25rem;
+    border: 1px solid rgba(255,71,87,.35);
+    border-radius: var(--radius-sm);
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-danger-neon:hover {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: var(--danger-glow);
+    transform: translateY(-1px);
+}
+
+.btn-edit-sm {
+    background: var(--accent-dim);
+    color: #b39dff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .5px;
+    padding: .3rem .8rem;
+    border: 1px solid rgba(124,92,252,.3);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.btn-edit-sm:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--accent-glow);
+}
+
+/* ── PAGE HEADER ──────────────────────────────────── */
+.page-header {
+    background: linear-gradient(180deg, rgba(26,26,46,.9) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1.75rem 0 1.5rem;
+    margin-bottom: .5rem;
+}
+
+.page-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-sm);
+    background: var(--neon-dim);
+    border: 1px solid var(--border-bright);
+    color: var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    text-shadow: var(--neon-glow);
+}
+
+.page-icon.edit-icon {
+    background: var(--accent-dim);
+    border-color: rgba(124,92,252,.35);
+    color: #b39dff;
+}
+
+.page-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #fff;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: .85rem;
+    margin: .1rem 0 0;
+}
+
+/* ── MAIN CONTENT ─────────────────────────────────── */
+.main-content {
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+    flex: 1;
+}
+
+/* ── CARD ─────────────────────────────────────────── */
+.card-dark {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+/* ── DATATABLE OVERRIDES ──────────────────────────── */
+.table-dark-custom {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    font-size: .9rem;
+}
+
+.table-dark-custom thead th {
+    background: var(--bg-surface) !important;
+    color: var(--neon) !important;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border-color: var(--border) !important;
+    padding: .85rem 1rem;
+    white-space: nowrap;
+}
+
+.table-dark-custom tbody td {
+    border-color: var(--border) !important;
+    padding: .75rem 1rem;
+    vertical-align: middle;
+}
+
+.table-dark-custom tbody tr:hover td {
+    background: rgba(124,92,252,.06) !important;
+    transition: background .15s;
+    color: white !important;
+}
+
+/* DataTables wrapper adjustments */
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-dim) !important;
+    font-size: .85rem;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: .3rem .7rem !important;
+    outline: none;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: var(--neon) !important;
+    box-shadow: 0 0 0 2px var(--neon-dim) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text-dim) !important;
+    border-radius: var(--radius-sm) !important;
+    border: none !important;
+    padding: .3rem .65rem !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--neon-dim) !important;
+    color: var(--neon) !important;
+    border: none !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--neon) !important;
+    color: var(--bg-deep) !important;
+    border: none !important;
+    font-weight: 700 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    color: var(--text-muted) !important;
+}
+
+/* ── EMAIL / DNI BADGES ───────────────────────────── */
+.email-badge {
+    color: #7dd3fc;
+    font-size: .85rem;
+}
+
+.dni-code {
+    background: var(--bg-surface);
+    color: var(--neon);
+    padding: .15rem .5rem;
+    border-radius: var(--radius-sm);
+    font-size: .82rem;
+    border: 1px solid var(--border-bright);
+}
+
+/* ── FORM CARD ────────────────────────────────────── */
+.form-card-dark {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 2.25rem;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ── FORM CONTROLS ────────────────────────────────── */
+.form-label-dark {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: .4rem;
+    display: block;
+}
+
+.req-star { color: var(--danger); }
+
+.form-control-dark {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    font-family: 'Exo 2', sans-serif;
+    font-size: .9rem;
+    padding: .6rem .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-control-dark::placeholder { color: var(--text-muted); }
+
+.form-control-dark:focus {
+    outline: none !important;
+    border-color: var(--neon) !important;
+    box-shadow: 0 0 0 3px var(--neon-dim) !important;
+    background: rgba(34,34,64,.9) !important;
+}
+
+.form-control-dark.with-icon { padding-left: 2.4rem !important; }
+
+/* Input with icon */
+.input-icon-wrap { position: relative; }
+
+.input-icon {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: .9rem;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ── ALERTS ───────────────────────────────────────── */
+.alert-dark-danger {
+    background: var(--danger-dim);
+    border: 1px solid rgba(255,71,87,.3);
+    border-radius: var(--radius-sm);
+    color: #ff8a95;
+    font-size: .88rem;
+    padding: .85rem 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ── FORM ACTIONS ─────────────────────────────────── */
+.form-actions-dark {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+.footer-custom {
+    background: rgba(13,13,26,.9);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: .78rem;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: .5px;
+    padding: 1.1rem 0;
+    margin-top: auto;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 576px) {
+    .page-title  { font-size: 1.4rem; }
+    .form-card-dark { padding: 1.25rem 1rem; }
+    .form-actions-dark { flex-direction: column-reverse; }
+    .form-actions-dark .btn { width: 100%; justify-content: center; }
+}
+
+/* ── VIDEOJUEGOS — BADGES & TAGS ──────────────────── */
+.game-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    color: #fff;
+    letter-spacing: .3px;
+}
+
+.genre-badge {
+    background: var(--accent-dim);
+    color: #b39dff;
+    border: 1px solid rgba(124,92,252,.25);
+    border-radius: 20px;
+    padding: .15rem .65rem;
+    font-size: .78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.platform-badge {
+    background: rgba(0,245,160,.08);
+    color: var(--neon);
+    border: 1px solid var(--border-bright);
+    border-radius: 20px;
+    padding: .15rem .65rem;
+    font-size: .78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.price-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    color: #fff;
+}
+
+.price-tag.rent {
+    color: #7dd3fc;
+}
+
+/* ── STOCK BADGE ──────────────────────────────────── */
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    font-size: .78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.stock-badge.in {
+    background: rgba(0,245,160,.1);
+    color: var(--neon);
+    border: 1px solid rgba(0,245,160,.3);
+}
+
+.stock-badge.out {
+    background: var(--danger-dim);
+    color: var(--danger);
+    border: 1px solid rgba(255,71,87,.3);
+}
+
+/* ── STOCK TOGGLE (form) ──────────────────────────── */
+.stock-toggle-wrap {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .75rem 1rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.stock-switch .form-check-input {
+    width: 2.5rem;
+    height: 1.25rem;
+    background-color: var(--bg-deep);
+    border-color: var(--border);
+    cursor: pointer;
+}
+
+.stock-switch .form-check-input:checked {
+    background-color: var(--neon);
+    border-color: var(--neon);
+}
+
+.stock-switch .form-check-input:focus {
+    box-shadow: 0 0 0 3px var(--neon-dim);
+    border-color: var(--neon);
+}
+
+.stock-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-left: .5rem;
+    cursor: pointer;
+}
+
+/* ── RENTAL STATUS BADGES ─────────────────────────── */
+.dias-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    padding: .2rem .6rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-ok {
+    background: rgba(0,245,160,.12);
+    color: var(--neon);
+    border: 1px solid rgba(0,245,160,.3);
+}
+
+.badge-proximo {
+    background: rgba(255,165,0,.12);
+    color: #ffaa33;
+    border: 1px solid rgba(255,165,0,.3);
+}
+
+.badge-hoy {
+    background: rgba(255,200,0,.15);
+    color: #ffd700;
+    border: 1px solid rgba(255,200,0,.4);
+}
+
+.badge-vencido {
+    background: var(--danger-dim);
+    color: var(--danger);
+    border: 1px solid rgba(255,71,87,.3);
+}
+
+/* ── PLATFORM BADGE ───────────────────────────────── */
+.platform-badge {
+    background: var(--accent-dim);
+    color: #b39dff;
+    font-size: .78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: .5px;
+    padding: .15rem .55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(124,92,252,.25);
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* ── SELECT DARK ──────────────────────────────────── */
+.form-select.form-control-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath fill='%236b6b8a' d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right .9rem center !important;
+}
+
+.form-select.form-control-dark option {
+    background: var(--bg-surface);
+    color: var(--text);
+}
+
+/* ── PRICE BADGE (compras) ────────────────────────── */
+.price-badge {
+    background: var(--neon-dim);
+    color: var(--neon);
+    padding: .15rem .6rem;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+    font-weight: 600;
+    border: 1px solid var(--border-bright);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: .5px;
+}
+
+/* ── SELECT DARK ──────────────────────────────────── */
+.form-select.form-control-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%236b6b8a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right .75rem center !important;
+    background-size: 16px 12px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.form-select.form-control-dark option {
+    background: #1a1a2e;
+    color: #e0e0f0;
+}
